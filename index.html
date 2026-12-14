@@ -16,7 +16,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-optical-sizing:auto;-webkit-font-smoothing:antialiased;font-size:16px;line-height:1.5}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,system-ui,sans-serif;font-optical-sizing:auto;-webkit-font-smoothing:antialiased;font-size:17px;line-height:1.55}
 a{color:inherit;text-decoration:none}
 .shell{max-width:1200px;margin:0 auto;border-left:1px solid var(--line);border-right:1px solid var(--line)}
 section{border-top:1px solid var(--line)}
@@ -329,6 +329,24 @@ footer{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;paddin
 h1,.statement h2,.auth h2,.final h2,h3.serif{font-family:"DM Serif Display",Georgia,serif!important;font-weight:400!important;letter-spacing:-.012em!important}
 h1{line-height:1.06}
 .statement h2 .g,h3.serif .g{font-weight:400!important}
+
+.bx-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);border-radius:14px;overflow:hidden;margin-top:36px}
+.bx-c{background:#fff;padding:26px 24px}.bx-c b{display:block;font-size:19px;letter-spacing:-.01em;margin-bottom:6px}.bx-c p{margin:0;color:var(--mute);font-size:16.5px;line-height:1.55}
+.bx-shots{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:28px}.bx-shots figure{margin:0}.bx-shots img{width:100%;display:block;border-radius:12px;border:1px solid var(--line);box-shadow:0 12px 30px -18px rgba(20,30,60,.35)}
+.bx-shots figcaption{font-size:14px;color:var(--mute);margin-top:10px}
+.fork-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:32px}
+.fork-c{display:block;text-decoration:none;color:inherit;border:1px solid var(--line);border-radius:16px;padding:30px 28px;background:linear-gradient(180deg,#fff,#f7f8fb);transition:border-color .2s,transform .2s}
+.fork-c:hover{border-color:var(--blue);transform:translateY(-2px)}.fork-k{font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--blue);font-weight:600}
+.fork-c b{display:block;font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:28px;line-height:1.15;margin:10px 0 8px}.fork-c p{margin:0 0 18px;color:var(--mute);font-size:16.5px}.fork-go{font-weight:600;color:var(--ink)}
+@media (max-width:760px){.bx-grid,.bx-shots,.fork-grid{grid-template-columns:1fr}}
+
+.sl{aspect-ratio:1568/695;background:#fff}.sl-s{position:absolute;inset:0;margin:0;opacity:0;transition:opacity .8s ease}.sl-s.on{opacity:1}.sl-s img{width:100%;height:100%;object-fit:cover;object-position:top left;display:block}
+.sl-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;max-width:1000px;margin:16px auto 0;position:relative}
+.sl-t{font:inherit;text-align:left;background:rgba(255,255,255,.78);border:1px solid rgba(255,255,255,.9);border-radius:12px;padding:12px 14px 14px;cursor:pointer;position:relative;overflow:hidden;color:var(--ink);min-height:44px}
+.sl-t b{display:block;font-size:15px}.sl-t span{display:none;font-size:14px;color:var(--mute);line-height:1.4;margin-top:4px}.sl-t.on{background:#fff}.sl-t.on span{display:block}
+.sl-t i{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--blue)}.sl-t.on i{animation:slp 6s linear forwards}.sl.paused~.sl-tabs .sl-t.on i{animation-play-state:paused}
+@keyframes slp{to{width:100%}}
+@media (max-width:760px){.sl-tabs{grid-template-columns:1fr}.sl-t:not(.on){padding:10px 14px}}
 </style>
 </head>
 <body>
@@ -366,7 +384,7 @@ h1{line-height:1.06}
 
   <!-- APP -->
   <section class="pad" id="video">
-    <div class="statement rv"><h2>Así se ve por dentro. <span class="g">El inicio de Expediente digital, con datos de demostración.</span></h2></div>
+    <div class="statement rv"><h2>Así se ve por dentro. <span class="g">Pantallas reales de la aplicación, con datos de demostración.</span></h2></div>
     <div class="sky rv">
     <div class="bgsky"></div><div class="sun"></div>
     <svg class="clouds" aria-hidden="true" preserveAspectRatio="none">
@@ -378,135 +396,31 @@ h1{line-height:1.06}
       <rect width="100%" height="100%" filter="url(#cl)"/>
     </svg>
 
-    <div class="win" role="img" aria-label="Panel de inicio del Expediente digital dentro de Creatio, con datos de demostración">
-      <div class="wbar"><i></i><i></i><i></i><span style="display:flex;align-items:center;gap:8px"><svg class="cr" height="12" viewBox="0 0 203.15 60" role="img" aria-label="Creatio"><use href="#creatio"/></svg><span style="margin:0">/ Expediente digital</span></span></div>
-      <div class="app">
-        <div class="side">
-          <div class="ws">Expediente digital</div>
-          <div class="nav-i on"><em style="background:#f08a3c"></em>Principal</div>
-          <div class="nav-i"><em style="background:#2fb36f"></em>Documentos</div>
-          <div class="nav-i"><em style="background:#3d74e8"></em>Expedientes</div>
-        </div>
-        <div class="main">
-          <div class="mt"><h4>Inicio de Expediente digital</h4><span class="chip">Últimos 12 meses</span></div>
-          <div class="kpis">
-            <div class="kpi"><b data-count="10">0</b><small>Activos</small></div>
-            <div class="kpi"><b data-count="8">0</b><small>En progreso</small></div>
-            <div class="kpi"><b data-count="8">0</b><small>Incompletos</small></div>
-            <div class="kpi"><b data-count="10">0</b><small>Por verificar</small></div>
-            <div class="kpi warn"><b data-count="11">0</b><small>Vencen en 30 días</small></div>
-            <div class="kpi bad"><b data-count="5">0</b><small>Vencidos</small></div>
-          </div>
-          <div class="charts">
-            <div class="card"><h5>Expedientes por estado</h5>
-              <div class="donut"></div>
-              <div class="legend"><span><i style="background:#2f6bff"></i>Activo</span><span><i style="background:#7aa2ff"></i>En progreso</span><span><i style="background:#b9c9f5"></i>Archivado</span><span><i style="background:#f0b44c"></i>Borrador</span><span><i style="background:#e66b5f"></i>Cancelado</span></div>
-            </div>
-            <div class="card"><h5>Expedientes por tipo</h5>
-              <div class="bars" id="bars"><div class="bar" data-h="100"></div><div class="bar" data-h="62"></div><div class="bar" data-h="88"></div><div class="bar" data-h="25"></div><div class="bar" data-h="50"></div></div>
-              <div class="blabels"><span><i class="lg">Solicitud de crédito</i><i class="sh">Crédito</i></span><span><i class="lg">Colaborador</i><i class="sh">Colab.</i></span><span><i class="lg">Hipoteca</i><i class="sh">Hipot.</i></span><span><i class="lg">Selección</i><i class="sh">Selec.</i></span><span><i class="lg">Proveedor</i><i class="sh">Prov.</i></span></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+    <div class="win sl" role="region" aria-label="Pantallas reales de Expediente digital en Creatio"><figure class="sl-s on"><img src="img/inicio.jpg" alt="Inicio: Qué está activo, qué falta verificar y qué vence en los próximos 30 días." loading="eager"></figure><figure class="sl-s"><img src="img/lista.jpg" alt="Expedientes: Cada expediente con su estado y una barra que muestra cuánto le falta." loading="lazy"></figure><figure class="sl-s"><img src="img/reutilizar.jpg" alt="Reutilizar: Si el cliente ya entregó un documento vigente, el sistema lo avisa y se vincula en un clic." loading="lazy"></figure><figure class="sl-s"><img src="img/activar.jpg" alt="No avanza a medias: Si falta algo o un dato es inválido, no deja activar el expediente y dice qué corregir." loading="lazy"></figure><figure class="sl-s"><img src="img/versiones.jpg" alt="Versiones: Cada versión del documento queda guardada: la vigente y las anteriores." loading="lazy"></figure></div>
+    <div class="sl-tabs"><button class="sl-t on" data-i="0"><b>Inicio</b><span>Qué está activo, qué falta verificar y qué vence en los próximos 30 días.</span><i></i></button><button class="sl-t" data-i="1"><b>Expedientes</b><span>Cada expediente con su estado y una barra que muestra cuánto le falta.</span><i></i></button><button class="sl-t" data-i="2"><b>Reutilizar</b><span>Si el cliente ya entregó un documento vigente, el sistema lo avisa y se vincula en un clic.</span><i></i></button><button class="sl-t" data-i="3"><b>No avanza a medias</b><span>Si falta algo o un dato es inválido, no deja activar el expediente y dice qué corregir.</span><i></i></button><button class="sl-t" data-i="4"><b>Versiones</b><span>Cada versión del documento queda guardada: la vigente y las anteriores.</span><i></i></button></div>
   </div>
     <div class="ctas rv" style="margin-top:28px;justify-content:center"><a class="btn btn-dark btn-shiny btn-lg" href="#aplicar">Ver cómo quedaría con mis datos</a></div>
   </section>
 
-  <!-- PROBLEM STATEMENT -->
-  <section class="pad statement">
-    <h2 class="rv">El cliente está en Creatio. <span class="g">Sus documentos, en correos, carpetas compartidas y en "archivo 5, bandeja 3". Nadie sabe qué venció hasta que llega la auditoría.</span></h2>
-  </section>
-
-  <!-- FEATURE 1: config -->
-  <section class="pad feat">
-    <h3 class="rv">Se configura, no se programa. <span class="g">Tipos de dato, tipos de documento con su vigencia y tipos de expediente con los documentos que exige cada uno.</span></h3>
-    <div class="stage rv">
-      <div class="ui">
-        <div class="ui-h">Configuración<span class="k">Rol: configurador</span></div>
-        <div class="tabs"><span class="tab">Tipos de dato</span><span class="tab">Tipos de documento</span><span class="tab on">Tipos de expediente</span></div>
-        <div class="row"><div><div class="t">Solicitud de crédito</div><div class="s">Exige: identificación, carta de empleo, comprobante de domicilio</div></div><span class="tag n">3 documentos</span></div>
-        <div class="row"><div><div class="t">Expediente de colaborador</div><div class="s">Exige: identificación, contrato, certificado de estudios</div></div><span class="tag n">3 documentos</span></div>
-        <div class="row"><div><div class="t">Alta de proveedor</div><div class="s">Exige: registro mercantil, paz y salvo, referencia bancaria</div></div><span class="tag n">3 documentos</span></div>
-        <div class="row"><div><div class="t">Selección de personal</div><div class="s">Exige: identificación, carta de empleo</div></div><span class="tag n">2 documentos</span></div>
-      </div>
+  <!-- BENEFICIOS -->
+  <section class="pad bx">
+    <div class="statement rv"><h2>Qué gana tu equipo. <span class="g">Seis cosas que cambian desde el primer expediente.</span></h2></div>
+    <div class="bx-grid rv">
+      <div class="bx-c"><b>Completo desde el inicio</b><p>Cada documento que exige el trámite aparece como pendiente apenas se crea el expediente.</p></div>
+      <div class="bx-c"><b>Vencimientos bajo control</b><p>Te avisa 30 días antes de que un documento venza. Nadie se entera en la auditoría.</p></div>
+      <div class="bx-c"><b>Sin pedir dos veces</b><p>Si el cliente ya entregó su cédula en otro trámite, se reutiliza. Se carga una sola vez.</p></div>
+      <div class="bx-c"><b>No avanza a medias</b><p>Un expediente incompleto o con datos inválidos no se puede activar.</p></div>
+      <div class="bx-c"><b>Evidencia que no se pierde</b><p>Cada versión de cada documento queda guardada, con quién la verificó y cuándo.</p></div>
+      <div class="bx-c"><b>Se configura, no se programa</b><p>Tus tipos de documento, vigencias y plantillas, sin depender de TI.</p></div>
     </div>
   </section>
 
-  <!-- FEATURE 2: completeness -->
-  <section class="pad feat">
-    <h3 class="rv">El expediente no avanza a medias. <span class="g">Nace en borrador. Sin los datos obligatorios no se mueve, y cuando llega a 100 % pasa solo a "En progreso".</span></h3>
-    <div class="stage rv">
-      <div class="two">
-        <div class="ui">
-          <div class="ui-h">EXP-00093 · Solicitud de crédito<span class="k">Andrea Morales</span></div>
-          <div class="steps" id="steps"><div class="st cur">Borrador</div><div class="st">En progreso</div><div class="st">Activo</div><div class="st">Archivado</div></div>
-          <div class="row"><div><div class="t">Identificación</div><div class="s">v1 · vence el 21/11/2026</div></div><span class="tag wait" id="d1">Por verificar</span></div>
-          <div class="row"><div><div class="t">Carta de empleo</div><div class="s">Emitida el 02/11/2026</div></div><span class="tag no" id="d2">Falta</span></div>
-          <div class="row"><div><div class="t">Comprobante de domicilio</div><div class="s">Recibo de luz</div></div><span class="tag no" id="d3">Falta</span></div>
-        </div>
-        <div class="ui">
-          <div class="ui-h">Completitud</div>
-          <div class="ring" id="ring" style="--p:0"><div id="ringv">0 %</div></div>
-          <div class="side-note" id="ringnote">Ubicación física: archivo 5, bandeja 3</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FEATURE 3: expiry -->
-  <section class="pad feat">
-    <h3 class="rv">Los vencimientos avisan antes. <span class="g">Cada documento dice cuántos días le quedan, y la consulta "vencen en 30 días" arma la cola de trabajo por ti.</span></h3>
-    <div class="stage rv">
-      <div class="ui">
-        <div class="ui-h">Vencen en los próximos 30 días<span class="k">11 documentos</span></div>
-        <div class="row"><div><div class="t">Identificación · Andrea Morales</div><div class="s">EXP-00093 · Solicitud de crédito</div></div><span class="tag no">Te faltan 6 días</span></div>
-        <div class="row"><div><div class="t">Póliza de seguro · Luis Herrera</div><div class="s">EXP-00071 · Hipoteca</div></div><span class="tag wait">12 días</span></div>
-        <div class="row"><div><div class="t">Paz y salvo · Distribuidora Ríos</div><div class="s">EXP-00058 · Alta de proveedor</div></div><span class="tag wait">19 días</span></div>
-        <div class="row"><div><div class="t">Contrato · Mariela Pérez</div><div class="s">EXP-00044 · Colaborador</div></div><span class="tag n">27 días</span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FEATURE 4: verify + versions -->
-  <section class="pad feat">
-    <h3 class="rv">Quién verificó, cuándo, y todas las versiones. <span class="g">Carga uno, verifica otro y queda el registro. Si el documento vence, entra la versión 2 y la anterior se guarda.</span></h3>
-    <div class="stage rv">
-      <div class="ui">
-        <div class="ui-h">Identificación · Andrea Morales<span class="k">Historial de versiones</span></div>
-        <div class="row"><div><div class="t">Versión 2 · vigente</div><div class="s">Cargada el 14/11/2026 · verificada por M. Rivas el 14/11/2026, 10:42</div></div><span class="tag ok">Verificado</span></div>
-        <div class="row"><div><div class="t">Versión 1</div><div class="s">Cargada el 03/02/2021 · verificada por J. Castillo el 04/02/2021</div></div><span class="tag n">Vencida</span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- STATS -->
-  <section>
-    <div class="stats">
-      <div class="stat rv"><b>3</b><span>niveles de configuración, sin programar</span></div>
-      <div class="stat rv"><b>4</b><span>roles: administrador, configurador, resolutor y visualizador</span></div>
-      <div class="stat rv"><b>30</b><span>días de aviso antes de que un documento venza</span></div>
-      <div class="stat rv"><b>2</b><span>idiomas: español e inglés</span></div>
-    </div>
-  </section>
-
-  <!-- REUSE -->
-  <section class="pad feat">
-    <div class="kicker rv">El expediente queda vivo</div>
-    <h3 class="rv">Si el cliente vuelve por otro crédito, solo firma. <span class="g">Sus documentos vigentes ya están verificados en el expediente, y el nuevo proceso los toma de ahí.</span></h3>
-    <div class="stage rv">
-      <div class="reuse">
-        <div class="ui"><div class="ui-h">EXP-00093<span class="k">Activo</span></div>
-          <div class="row"><div class="t">Identificación</div><span class="tag ok">Vigente</span></div>
-          <div class="row"><div class="t">Carta de empleo</div><span class="tag ok">Vigente</span></div>
-          <div class="row"><div class="t">Comprobante de domicilio</div><span class="tag ok">Vigente</span></div>
-        </div>
-        <div class="ui"><div class="ui-h">Nueva solicitud · segundo crédito<span class="k">Hoy</span></div>
-          <div class="row"><div><div class="t">3 de 3 documentos reutilizados</div><div class="s">Tomados de EXP-00093</div></div><span class="tag ok">Completo</span></div>
-          <div class="row"><div class="t">Siguiente paso</div><span class="tag n">Firma del cliente</span></div>
-        </div>
-      </div>
+  <!-- BIFURCACION -->
+  <section class="pad fork">
+    <div class="statement rv"><h2>¿Ya usas Creatio? <span class="g">Hay una versión para cada caso.</span></h2></div>
+    <div class="fork-grid rv">
+      <a class="fork-c" href="#aplicar" data-creatio="si"><span class="fork-k">Si ya tienes Creatio</span><b>Expediente digital dentro de tu Creatio</b><p>Se instala en tu plataforma actual. Tu equipo sigue trabajando donde ya trabaja.</p><span class="fork-go">Quiero esta versión →</span></a>
+      <a class="fork-c" href="#aplicar" data-creatio="no"><span class="fork-k">Si no tienes Creatio</span><b>Expediente digital sobre RockBase</b><p>La misma solución en plataforma propia de Pranical. Sin licencias de Creatio, en la nube que elijas.</p><span class="fork-go">Quiero esta versión →</span></a>
     </div>
   </section>
 
@@ -629,22 +543,12 @@ h1{line-height:1.06}
     <div class="faqgrid">
       <h3 class="rv serif" style="font-size:clamp(28px,3vw,38px);letter-spacing:-.035em;line-height:1.1;font-weight:600;margin:0">Respuestas antes de que preguntes.</h3>
       <div class="rv">
-        <details open><summary>¿Necesito tener Creatio?</summary><p>Esta versión es una app para el Marketplace de Creatio. Si no tienes Creatio, existe la misma solución sobre plataforma propia; marca "No" en el formulario y te mostramos esa versión.</p></details>
+        <details open><summary>¿Necesito tener Creatio?</summary><p>No. Si ya tienes Creatio, se instala ahí. Si no, existe la misma solución sobre RockBase, la plataforma propia de Pranical.</p></details>
         <details><summary>¿Se adapta a mis tipos de documento?</summary><p>Sí. Los tipos de dato, de documento y de expediente se configuran sin programar, con los campos y la vigencia que pida tu proceso.</p></details>
-        <details><summary>¿Quién puede ver y cambiar cada expediente?</summary><p>Hay cuatro roles: administrador, configurador, resolutor y visualizador. Cada uno ve y hace solo lo que le corresponde.</p></details>
-        <details><summary>¿Lee los documentos automáticamente?</summary><p>La lectura automática (OCR) está en camino. Hoy se registran los datos clave de cada documento al cargarlo.</p></details>
+        <details><summary>¿Quién puede ver y cambiar cada expediente?</summary><p>Hay tres roles: administrador, gestor y consultor. Cada uno ve y hace solo lo que le corresponde.</p></details>
         <details><summary>¿Cuánto cuesta?</summary><p>[Planes desde: por definir.]</p></details>
-        <details><summary>¿Viene con manual?</summary><p>Sí. Se entrega con un manual que explica cada estado del expediente y cuándo se pasa de uno a otro.</p></details>
       </div>
     </div>
-  </section>
-
-  <!-- FINAL -->
-  <section class="final">
-    <div class="bgsky"></div>
-    <svg aria-hidden="true" preserveAspectRatio="none"><filter id="cl2" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency=".004 .014" numOctaves="5" seed="3"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1.7 -.8"/></filter><rect width="100%" height="100%" filter="url(#cl2)"/></svg>
-    <h2 class="rv">Menos carpetas.<br>Más expedientes completos.</h2>
-    <div class="ctas rv"><a class="btn btn-dark btn-shiny btn-lg" href="#aplicar">Quiero mis expedientes completos</a></div>
   </section>
 
   <footer>
@@ -850,5 +754,9 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)kick()});
 })();
 
 </script>
-</body>
+<script>document.querySelectorAll('.fork-c').forEach(c=>c.addEventListener('click',()=>{const r=document.querySelector('input[name="creatio"][value="'+c.dataset.creatio+'"]');if(r){r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}))}}));</script><script>{const S=[...document.querySelectorAll('.sl-s')],T=[...document.querySelectorAll('.sl-t')],W=document.querySelector('.sl');let k=0,tm=null;const R=matchMedia('(prefers-reduced-motion: reduce)').matches;
+function go(n){k=(n+S.length)%S.length;S.forEach((s,i)=>s.classList.toggle('on',i===k));T.forEach((t,i)=>{t.classList.remove('on');void t.offsetWidth;t.classList.toggle('on',i===k)});arm()}
+function arm(){clearTimeout(tm);if(!R&&!W.classList.contains('paused'))tm=setTimeout(()=>go(k+1),6000)}
+T.forEach((t,i)=>t.addEventListener('click',()=>go(i)));
+[W,...T].forEach(el=>{el.addEventListener('mouseenter',()=>{W.classList.add('paused');clearTimeout(tm)});el.addEventListener('mouseleave',()=>{W.classList.remove('paused');arm()})});arm()}</script></body>
 </html>
