@@ -347,6 +347,7 @@ h1{line-height:1.06}
 .sl-t i{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--blue)}.sl-t.on i{animation:slp 6s linear forwards}.sl.paused~.sl-tabs .sl-t.on i{animation-play-state:paused}
 @keyframes slp{to{width:100%}}
 @media (max-width:760px){.sl-tabs{grid-template-columns:1fr}.sl-t:not(.on){padding:10px 14px}}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
@@ -449,7 +450,7 @@ h1{line-height:1.06}
         </div>
       </div>
       <svg width="0" height="0" style="position:absolute"><defs><linearGradient id="ag" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c9d8ff"/><stop offset=".5" stop-color="#7aa2ff"/><stop offset="1" stop-color="#2f5bea"/></linearGradient></defs></svg>
-      <div class="auth-foot">
+      <div class="auth-foot" hidden><!-- Oculto hasta tener logos y testimonio aprobados -->
         <div class="logos rv">
           <div class="logo">[Logo de cliente · con aprobación]</div><div class="logo">[Logo de cliente · con aprobación]</div><div class="logo">[Logo de cliente · con aprobación]</div>
         </div>
