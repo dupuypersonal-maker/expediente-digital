@@ -357,9 +357,12 @@ posthog.init('phc_rPyKiJ5aZfDfNcqDVfn6Fkb4jmmTkEhzpZHv9SBjWDTM',{api_host:'https
 function ph(e,p){try{window.posthog&&posthog.capture(e,p||{})}catch(_){}}
 </script>
 <script>
-(function(){var done=false;function apply(){if(done)return;done=true;var v=null;try{v=posthog.getFeatureFlag('landing-vsl')}catch(_){}
-var r=document.documentElement;if(v==='sin-vsl')r.classList.add('sin-vsl');r.classList.remove('ph-wait');ph('variante_vista',{variante:v||'control'})}
-try{posthog.onFeatureFlags(apply)}catch(_){}setTimeout(apply,1500)})();
+(function(){var r=document.documentElement,shown=false;
+function reveal(){r.classList.remove('ph-wait')}
+function apply(){var v=null;try{v=posthog.getFeatureFlag('landing-vsl')}catch(_){}
+var played=false;try{var vd=document.querySelector('.hero-vsl video');played=vd&&!vd.paused}catch(_){}
+if(v==='sin-vsl'&&!played)r.classList.add('sin-vsl');reveal();if(!shown){shown=true;ph('variante_vista',{variante:v||'control'})}}
+try{posthog.onFeatureFlags(apply)}catch(_){}setTimeout(reveal,3000)})();
 </script>
 </head>
 <body>
