@@ -756,7 +756,7 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)kick()});
 </script>
 <script>document.querySelectorAll('.fork-c').forEach(c=>c.addEventListener('click',()=>{const r=document.querySelector('input[name="creatio"][value="'+c.dataset.creatio+'"]');if(r){r.checked=true;r.dispatchEvent(new Event('change',{bubbles:true}))}}));</script><script>{const S=[...document.querySelectorAll('.sl-s')],T=[...document.querySelectorAll('.sl-t')],W=document.querySelector('.sl');let k=0,tm=null;const R=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function go(n){k=(n+S.length)%S.length;S.forEach((s,i)=>s.classList.toggle('on',i===k));T.forEach((t,i)=>{t.classList.remove('on');void t.offsetWidth;t.classList.toggle('on',i===k)});arm()}
-function arm(){clearTimeout(tm);if(!R&&!W.classList.contains('paused'))tm=setTimeout(()=>go(k+1),6000)}
+function arm(){clearTimeout(tm);if(!R)tm=setTimeout(()=>go(k+1),6000)}
 T.forEach((t,i)=>t.addEventListener('click',()=>go(i)));
-[W,...T].forEach(el=>{el.addEventListener('mouseenter',()=>{W.classList.add('paused');clearTimeout(tm)});el.addEventListener('mouseleave',()=>{W.classList.remove('paused');arm()})});arm()}</script></body>
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)arm()});arm()}</script></body>
 </html>
