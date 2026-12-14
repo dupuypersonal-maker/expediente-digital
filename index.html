@@ -583,7 +583,7 @@ function cycle(){
   setTimeout(()=>{steps[0].className='st done';steps[1].className='st cur';note.textContent='Pasó solo a "En progreso"'},5300);
 }
 let cyc=null;
-new IntersectionObserver(es=>{if(es[0].isIntersecting){if(!cyc){cycle();cyc=setInterval(cycle,9000)}}else{clearInterval(cyc);cyc=null}},{threshold:.4}).observe(document.getElementById('steps'));
+const stepsEl=document.getElementById('steps');if(stepsEl)new IntersectionObserver(es=>{if(es[0].isIntersecting){if(!cyc){cycle();cyc=setInterval(cycle,9000)}}else{clearInterval(cyc);cyc=null}},{threshold:.4}).observe(stepsEl);
 
 // VSL placeholder
 
