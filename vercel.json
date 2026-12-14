@@ -1,0 +1,6 @@
+{
+  "rewrites": [
+    { "source": "/rel/static/:path*", "destination": "https://us-assets.i.posthog.com/static/:path*" },
+    { "source": "/rel/:path*", "destination": "https://us.i.posthog.com/:path*" }
+  ]
+}
