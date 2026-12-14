@@ -348,7 +348,19 @@ h1{line-height:1.06}
 @keyframes slp{to{width:100%}}
 @media (max-width:760px){.sl-tabs{grid-template-columns:1fr}.sl-t:not(.on){padding:10px 14px}}
 [hidden]{display:none!important}
+html.ph-wait .hero-vsl .vsl{visibility:hidden}html.sin-vsl .hero-vsl .vsl{display:none}
 </style>
+<script>document.documentElement.classList.add("ph-wait")</script>
+<script>
+!function(t,e){var o,n,p,r;e.__SV||(window.posthog&&window.posthog.__loaded)||(window.posthog=e,e._i=[],e.init=function(i,s,a){function g(t,e){var o=e.split(".");2==o.length&&(t=t[o[0]],e=o[1]),t[e]=function(){t.push([e].concat(Array.prototype.slice.call(arguments,0)))}}(p=t.createElement("script")).type="text/javascript",p.crossOrigin="anonymous",p.async=!0,p.src=s.api_host.replace(".i.posthog.com","-assets.i.posthog.com")+"/static/array.js",(r=t.getElementsByTagName("script")[0]).parentNode.insertBefore(p,r);var u=e;for(void 0!==a?u=e[a]=[]:a="posthog",u.people=u.people||[],u.toString=function(t){var e="posthog";return"posthog"!==a&&(e+="."+a),t||(e+=" (stub)"),e},u.people.toString=function(){return u.toString(1)+".people (stub)"},o="init capture register register_once register_for_session unregister unregister_for_session getFeatureFlag getFeatureFlagPayload isFeatureEnabled reloadFeatureFlags updateEarlyAccessFeatureEnrollment getEarlyAccessFeatures on onFeatureFlags onSessionId getSurveys getActiveMatchingSurveys renderSurvey canRenderSurvey getNextSurveyStep identify setPersonProperties group resetGroups setPersonPropertiesForFlags resetPersonPropertiesForFlags setGroupPropertiesForFlags resetGroupPropertiesForFlags reset get_distinct_id getGroups get_session_id get_session_replay_url alias set_config startSessionRecording stopSessionRecording sessionRecordingStarted captureException loadToolbar get_property getSessionProperty createPersonProfile opt_in_capturing opt_out_capturing has_opted_in_capturing has_opted_out_capturing clear_opt_in_out_capturing debug getPageViewId".split(" "),n=0;n<o.length;n++)g(u,o[n]);e._i.push([i,s,a])},e.__SV=1)}(document,window.posthog||[]);
+posthog.init('phc_rPyKiJ5aZfDfNcqDVfn6Fkb4jmmTkEhzpZHv9SBjWDTM',{api_host:'https://us.i.posthog.com',ui_host:'https://us.posthog.com',person_profiles:'identified_only',capture_pageview:true,capture_pageleave:true});
+function ph(e,p){try{window.posthog&&posthog.capture(e,p||{})}catch(_){}}
+</script>
+<script>
+(function(){var done=false;function apply(){if(done)return;done=true;var v=null;try{v=posthog.getFeatureFlag('landing-vsl')}catch(_){}
+var r=document.documentElement;if(v==='sin-vsl')r.classList.add('sin-vsl');r.classList.remove('ph-wait');ph('variante_vista',{variante:v||'control'})}
+try{posthog.onFeatureFlags(apply)}catch(_){}setTimeout(apply,1500)})();
+</script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="creatio" viewBox="0 0 203.15 60"><path d="M11.26,49.83a17.24,17.24,0,1,1,23.5-25.22H42c-.07-.11-.15-.22-.22-.34a22.84,22.84,0,1,0,0,25.54l.41-.62H35.41A17.24,17.24,0,0,1,11.26,49.83Z" style="fill:#ef4724"/><path d="M201.74,35.18A17.78,17.78,0,1,0,200.1,52,17.75,17.75,0,0,0,201.74,35.18ZM185.33,54.45a12.4,12.4,0,1,1,12.39-12.39A12.41,12.41,0,0,1,185.33,54.45Z" style="fill:#ef4724"/><path d="M78.68,24.33A17.12,17.12,0,0,0,61.15,41c0,.37,0,.74,0,1.11C61.16,52.53,68.67,60,79.94,60a17.53,17.53,0,0,0,13.77-5.67l-3.48-4.08a13,13,0,0,1-10.08,4.21c-6.92,0-11.87-4.08-12.66-10.21H95.82A18.58,18.58,0,0,0,96,42.32C96,31.58,88.77,24.33,78.68,24.33ZM67.49,39.68a11.27,11.27,0,0,1,22.4,0Z" style="fill:#ef4724"/><path d="M62.07,24.33c-6.13,0-10.48,2.11-12.72,6.19V24.66H43.29V59.58h6.33V42.19c0-7.65,4.21-11.8,11-11.8a11.73,11.73,0,0,1,1.45.07Z" style="fill:#ef4724"/><path d="M150.52,54.64c-3.49,0-4.6-2.11-4.6-5.86V29.87h10V24.66h-10V14.42h-6.32V24.66h-2.17v5.21h2.17V49c0,7.05,3.15,10.93,10.2,10.93a9.61,9.61,0,0,0,6.78-2.44l-2-4.54A5.65,5.65,0,0,1,150.52,54.64Z" style="fill:#ef4724"/><rect x="158.9" y="24.66" width="6.33" height="34.92" style="fill:#ef4724"/><path d="M128.26,29.52a18.72,18.72,0,0,0-2.61-2.16,17.79,17.79,0,1,0,2.61,27.31v4.91h5.46V24.66h-5.46ZM115.67,54.45a12.4,12.4,0,1,1,12.4-12.39A12.41,12.41,0,0,1,115.67,54.45Z" style="fill:#ef4724"/><path d="M176.34,14.16l-24.48,5.68,7.29-5.68L129.28,0Z" style="fill:#0d2e4e"/><path d="M176.34,14.16H159.15L129.28,0Z" style="fill:#1b4680"/></symbol><symbol id="creatio-mono" viewBox="0 0 203.15 60"><path d="M11.26,49.83a17.24,17.24,0,1,1,23.5-25.22H42c-.07-.11-.15-.22-.22-.34a22.84,22.84,0,1,0,0,25.54l.41-.62H35.41A17.24,17.24,0,0,1,11.26,49.83Z" fill="currentColor"/><path d="M201.74,35.18A17.78,17.78,0,1,0,200.1,52,17.75,17.75,0,0,0,201.74,35.18ZM185.33,54.45a12.4,12.4,0,1,1,12.39-12.39A12.41,12.41,0,0,1,185.33,54.45Z" fill="currentColor"/><path d="M78.68,24.33A17.12,17.12,0,0,0,61.15,41c0,.37,0,.74,0,1.11C61.16,52.53,68.67,60,79.94,60a17.53,17.53,0,0,0,13.77-5.67l-3.48-4.08a13,13,0,0,1-10.08,4.21c-6.92,0-11.87-4.08-12.66-10.21H95.82A18.58,18.58,0,0,0,96,42.32C96,31.58,88.77,24.33,78.68,24.33ZM67.49,39.68a11.27,11.27,0,0,1,22.4,0Z" fill="currentColor"/><path d="M62.07,24.33c-6.13,0-10.48,2.11-12.72,6.19V24.66H43.29V59.58h6.33V42.19c0-7.65,4.21-11.8,11-11.8a11.73,11.73,0,0,1,1.45.07Z" fill="currentColor"/><path d="M150.52,54.64c-3.49,0-4.6-2.11-4.6-5.86V29.87h10V24.66h-10V14.42h-6.32V24.66h-2.17v5.21h2.17V49c0,7.05,3.15,10.93,10.2,10.93a9.61,9.61,0,0,0,6.78-2.44l-2-4.54A5.65,5.65,0,0,1,150.52,54.64Z" fill="currentColor"/><rect x="158.9" y="24.66" width="6.33" height="34.92" fill="currentColor"/><path d="M128.26,29.52a18.72,18.72,0,0,0-2.61-2.16,17.79,17.79,0,1,0,2.61,27.31v4.91h5.46V24.66h-5.46ZM115.67,54.45a12.4,12.4,0,1,1,12.4-12.39A12.41,12.41,0,0,1,115.67,54.45Z" fill="currentColor"/><path d="M176.34,14.16l-24.48,5.68,7.29-5.68L129.28,0Z" fill="currentColor"/><path d="M176.34,14.16H159.15L129.28,0Z" fill="currentColor"/></symbol></svg>
@@ -608,6 +620,7 @@ f.addEventListener('submit',e=>{
   for(const k of ['tipo','creatio','vol','cuando']) if(!fd.get(k)){err.textContent='Responde las cuatro preguntas.';return}
   if(fd.get('tipo')==='otra'&&!String(fd.get('industria')||'').trim()){err.textContent='Cuéntanos tu industria o nicho.';document.getElementById('industria').focus();return}
   err.textContent='';
+  ph('formulario_enviado',{tipo:fd.get('tipo'),creatio:fd.get('creatio'),volumen:fd.get('vol'),cuando:fd.get('cuando')});
   if(fd.get('cuando')==='exp'){show('r-nurture');return}
   if(fd.get('creatio')==='no'){document.getElementById('r-title').textContent='Te mostramos la versión en plataforma propia';document.getElementById('r-sub').textContent='Es la misma solución sin necesidad de Creatio. Elige tu horario.'}
   try{sessionStorage.setItem('ed_lead',JSON.stringify({nombre:fd.get('nombre'),correo:fd.get('correo'),empresa:fd.get('empresa'),creatio:fd.get('creatio'),fuente:fd.get('fuente')}))}catch(_){}
@@ -649,7 +662,7 @@ function openCal(fd){
   // Si el calendario no carga (vista previa con red restringida), se muestran horarios de prueba y el enlace directo
   setTimeout(()=>{if(!box.querySelector('iframe')){box.style.display='none';document.getElementById('slots').style.display='';document.getElementById('confirm').style.display='';buildSlots(fd.get('vol')==='3'||fd.get('tipo')==='banco');
     const a=document.createElement('p');a.className='fine';a.style.cssText='text-align:center;margin-top:12px';a.innerHTML='¿No ves el calendario? <a href="https://cal.com/'+CAL_LINK+'" target="_blank" rel="noopener" style="color:var(--blue)">Ábrelo en Cal.com</a>';document.getElementById('confirm').after(a)}},6000);
-  Cal("on",{action:"bookingSuccessful",callback:e=>{let when='';try{const d=e.detail&&e.detail.data;const st=d&&(d.date||d.startTime||(d.booking&&d.booking.startTime));if(st){when=new Date(st).toLocaleString('es',{weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit'});var iso=new Date(st).toISOString()}}catch(_){}goThanks(when,iso)}});
+  Cal("on",{action:"bookingSuccessful",callback:e=>{ph('demo_agendada');let when='';try{const d=e.detail&&e.detail.data;const st=d&&(d.date||d.startTime||(d.booking&&d.booking.startTime));if(st){when=new Date(st).toLocaleString('es',{weekday:'long',day:'numeric',month:'long',hour:'numeric',minute:'2-digit'});var iso=new Date(st).toISOString()}}catch(_){}goThanks(when,iso)}});
 }
 
 // rotating headline word
@@ -764,5 +777,11 @@ document.addEventListener('visibilitychange',()=>{if(!document.hidden)kick()});
 function go(n){k=(n+S.length)%S.length;S.forEach((s,i)=>s.classList.toggle('on',i===k));T.forEach((t,i)=>{t.classList.remove('on');void t.offsetWidth;t.classList.toggle('on',i===k)});arm()}
 function arm(){clearTimeout(tm);if(!R)tm=setTimeout(()=>go(k+1),6000)}
 T.forEach((t,i)=>t.addEventListener('click',()=>go(i)));
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)arm()});arm()}</script></body>
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)arm()});arm()}</script><script>{const v=document.querySelector('.hero-vsl video');if(v){let started=false;const hit=new Set();
+v.addEventListener('play',()=>{if(!started){started=true;ph('vsl_play')}});
+v.addEventListener('timeupdate',()=>{if(!v.duration)return;const p=v.currentTime/v.duration*100;for(const m of [25,50,75,95])if(p>=m&&!hit.has(m)){hit.add(m);ph('vsl_progreso',{pct:m})}});
+v.addEventListener('ended',()=>ph('vsl_progreso',{pct:100}));}
+const f=document.getElementById('f');if(f)f.addEventListener('focusin',()=>ph('formulario_iniciado'),{once:true});
+document.querySelectorAll('a[href="#aplicar"]').forEach(a=>a.addEventListener('click',()=>ph('cta_click',{texto:a.textContent.trim().slice(0,60)})));}</script>
+</body>
 </html>
