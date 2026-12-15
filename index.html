@@ -83,7 +83,7 @@ h1{font-size:clamp(40px,6.4vw,76px);line-height:1.02;letter-spacing:-.045em;font
 .fine{font-size:13px;color:var(--soft);margin-top:16px}
 
 
-.rot{position:relative;display:inline-grid;grid-template-columns:minmax(0,1fr);justify-items:center;vertical-align:baseline;clip-path:inset(-.12em 0 -.26em 0);transition:width .55s cubic-bezier(.2,.8,.2,1)}
+.rot{position:relative;display:inline-grid;grid-template-columns:minmax(0,1fr);justify-items:center;vertical-align:baseline;clip-path:inset(-.12em -40vw -.26em -40vw);transition:width .45s cubic-bezier(.2,.8,.2,1)}
 .rot-w{grid-area:1/1;white-space:nowrap;padding:0 .04em;color:var(--blue);background:linear-gradient(180deg,#4f7cf5,#1f45c9);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;
   transform:translateY(120%);opacity:0;visibility:hidden;transition:transform .7s cubic-bezier(.34,1.45,.5,1),opacity .4s ease}
 .rot-w.on{transform:none;opacity:1;visibility:visible}
@@ -678,7 +678,7 @@ function openCal(fd){
  const wOf=t=>{const r=document.createRange();r.selectNodeContents(t);return Math.ceil(r.getBoundingClientRect().width+parseFloat(getComputedStyle(box).fontSize)*0.12)};
  setInterval(()=>{const cur=ws[i],j=(i+1)%ws.length,nx=ws[j],nw=wOf(nx),cw=box.getBoundingClientRect().width;
   const swap=()=>{cur.classList.remove('on');cur.classList.add('out');i=j;nx.classList.remove('out');void nx.offsetWidth;nx.classList.add('on');setTimeout(()=>cur.classList.remove('out'),750)};
-  if(nw>cw){box.style.width=nw+'px';setTimeout(swap,620)}else{swap();setTimeout(()=>{box.style.width=nw+'px'},500)}},2600);})();
+  box.style.width=nw+'px';swap()},2600);})();
 
 // Peak chart (port of "Peak Chart" by Louis Studios, vanilla JS)
 (function(){
