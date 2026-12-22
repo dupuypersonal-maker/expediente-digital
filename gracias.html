@@ -425,7 +425,6 @@ function ph(e,p){try{window.posthog&&posthog.capture(e,p||{})}catch(_){}}
 </script>
 </head>
 <body>
-<div class="note">Borrador para revisión · videos y caso real pendientes</div>
 <header>
   <div class="hdr">
     <a class="brand" href="index.html" aria-label="Expediente digital, inicio">
@@ -437,12 +436,12 @@ function ph(e,p){try{window.posthog&&posthog.capture(e,p||{})}catch(_){}}
 </header>
 
 <div class="shell">
-  <section class="ty" style="border-top:0">
+  <section class="ty" style="border-top:0;padding-bottom:72px">
     <span class="badge rv"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg> Paso 2 de 3</span>
-    <h1 class="rv" id="hl">Ya estás dentro. <span class="g" style="font-weight:500">Antes de la demo hay un paso más importante que aceptar la invitación.</span></h1>
+    <h1 class="rv" id="hl">Ya estás dentro. <span class="g" style="font-weight:500">Ahora elige el expediente que quieres ver funcionando.</span></h1>
     <div class="stepper rv" aria-label="Progreso">
       <div class="sn done"><i>✓</i>Agendaste</div><div class="sl" id="sl1"><b></b></div>
-      <div class="sn cur"><i>2</i>Mira el video</div><div class="sl"><b></b></div>
+      <div class="sn cur"><i>2</i>Elige un expediente</div><div class="sl"><b></b></div>
       <div class="sn"><i>3</i>Tu demo</div>
     </div>
     <div class="ticket rv">
@@ -453,7 +452,8 @@ function ph(e,p){try{window.posthog&&posthog.capture(e,p||{})}catch(_){}}
       <div class="r"><div class="tk-k" style="margin-bottom:8px">FALTAN</div><div class="cd" id="cd"><div><b id="cdd">–</b><span>días</span></div><div><b id="cdh">–</b><span>horas</span></div><div><b id="cdm">–</b><span>min</span></div></div></div>
     </div>
 
-    <div class="mv rv" role="button" tabindex="0" aria-label="Video principal de Daniel, pendiente de grabar">
+    <!-- Oculto hasta tener el video de Daniel -->
+    <div class="mv rv" hidden role="button" tabindex="0" aria-label="Video principal de Daniel, pendiente de grabar">
       <div class="bg"></div><div class="grain"></div>
       <div class="person">[Daniel a cámara · pendiente de grabar]</div>
       <div class="tt"><small>MÍRALO ANTES DE LA LLAMADA</small><h3>Lo que vas a ver en tu demo, y por qué te va a ahorrar una auditoría.</h3><p>Daniel te cuenta en dos minutos cómo trabajamos la llamada y qué vas a tener al terminarla.</p></div>
@@ -462,7 +462,8 @@ function ph(e,p){try{window.posthog&&posthog.capture(e,p||{})}catch(_){}}
     </div>
   </section>
 
-  <section class="pad" style="margin-top:72px">
+  <!-- Oculto hasta tener los 3 videos cortos -->
+  <section class="pad" hidden style="margin-top:72px">
     <h3 class="rv" style="font-size:clamp(26px,2.9vw,36px);letter-spacing:-.03em;line-height:1.12;font-weight:500;margin:0;max-width:860px">Las preguntas que nos hacen antes de cada demo. <span class="g">Un minuto cada una, para que la llamada vaya directo a tu caso.</span></h3>
     <div class="bo">
       <div class="bv rv" tabindex="0"><div class="th"><span class="big">01</span><span class="no">01</span><div class="q">¿Funciona con un Creatio ya personalizado?</div><span class="pl"><svg width="14" height="14" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#fff"/></svg></span></div><div class="mt"><span>≈ 1 min</span><span>Pendiente</span></div></div>
@@ -474,7 +475,7 @@ function ph(e,p){try{window.posthog&&posthog.capture(e,p||{})}catch(_){}}
   <section class="pad">
     <h3 class="rv" style="font-size:clamp(26px,2.9vw,36px);letter-spacing:-.03em;line-height:1.12;font-weight:500;margin:0;max-width:820px">Tu semana, paso a paso. <span class="g">De hoy a la propuesta.</span></h3>
     <div class="wk">
-      <div class="wi now rv"><div class="dot"></div><div class="d">Hoy</div><h4>Acepta la invitación y mira el video</h4><p>Te escribiremos para confirmar la hora. Si algo cambia, reagenda con el enlace del correo.</p></div>
+      <div class="wi now rv"><div class="dot"></div><div class="d">Hoy</div><h4>Acepta la invitación</h4><p>Te escribiremos para confirmar la hora. Si algo cambia, reagenda con el enlace del correo.</p></div>
       <div class="wi rv"><div class="dot"></div><div class="d" id="d-before">Antes de la llamada</div><h4>Elige un expediente que hoy te dé trabajo</h4><p>Una solicitud de crédito, un alta de proveedor o un expediente de colaborador. Lo usamos de ejemplo.</p></div>
       <div class="wi rv"><div class="dot"></div><div class="d" id="d-demo">Día de la demo</div><h4>Lo configuramos en vivo, sobre tu caso</h4><p>Tipos de documento, vigencias, completitud y quién verifica. Sin presentación genérica.</p></div>
       <div class="wi rv" style="padding-bottom:0"><div class="dot"></div><div class="d" id="d-after">24 horas después</div><h4>Recibes la propuesta</h4><p id="p-after">Con el alcance, los tiempos y lo que haría falta para tenerlo en tu Creatio.</p></div>
@@ -514,7 +515,7 @@ document.querySelectorAll('.rv').forEach(el=>io.observe(el));
 setTimeout(()=>document.getElementById('sl1').classList.add('fill'),300);
 let lead=null,when='',iso='';
 try{lead=JSON.parse(sessionStorage.getItem('ed_lead')||'null');when=sessionStorage.getItem('ed_booking')||'';iso=sessionStorage.getItem('ed_iso')||''}catch(_){}
-if(lead&&lead.nombre){const n=lead.nombre.trim().split(' ')[0];document.getElementById('hl').innerHTML=n+', ya estás dentro. <span class="g" style="font-weight:500">Antes de la demo hay un paso más importante que aceptar la invitación.</span>'}
+if(lead&&lead.nombre){const n=lead.nombre.trim().split(' ')[0];document.getElementById('hl').innerHTML=n+', ya estás dentro. <span class="g" style="font-weight:500">Ahora elige el expediente que quieres ver funcionando.</span>'}
 if(when)document.getElementById('tkdate').textContent=when.charAt(0).toUpperCase()+when.slice(1);
 if(lead&&lead.creatio==='no')document.getElementById('p-after').textContent='Con el alcance, los tiempos y la versión en plataforma propia, sin necesidad de Creatio.';
 if(iso){const t=new Date(iso);const fmt=d=>d.toLocaleDateString('es',{weekday:'long',day:'numeric',month:'long'});
